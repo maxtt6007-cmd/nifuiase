@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101011">
+<title>НИ車УЯСЕ — роллы, пицца и стритфуд в Минеральных Водах</title>
+<meta name="description" content="Концепт меню гараж-бара НИ車УЯСЕ. Роллы, сеты, пицца, вок и закуски. Пробная корзина и самовывоз.">
+<link rel="preload" href="fonts/Oswald_700Bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="media/track.webp" as="image">
+<link rel="stylesheet" href="app.css">
+<script defer src="icons.js"></script><script defer src="menu.js"></script><script defer src="app.js"></script>
+</head><body>
+<header><div class="wrap top">
+<button data-go="home" class="brand"><img alt="НИ車УЯСЕ — гараж-бар" src="media/logo.webp"></button>
+<div class="place">
+<button class="city" data-go="about">Минеральные Воды<i data-icon="down"></i></button>
+<button data-go="reviews" class="rating"><i data-icon="star"></i> <b>5,0</b> <span>29 отзывов</span></button>
+</div>
+<div class="push"></div>
+<button class="mobile search-open round" aria-label="Поиск по меню" data-go="search"><i data-icon="search"></i></button>
+<div class="seg switch" aria-label="Как получить заказ"></div>
+<div class="push desktop"></div>
+<button class="bonus-top desktop" data-go="bonus"><i data-icon="gift"></i>Бонусы</button>
+<button class="round desktop" aria-label="Избранное" data-go="fav"><i data-icon="heart"></i></button>
+<button class="round desktop" aria-label="Профиль" data-go="profile"><i data-icon="user"></i></button>
+<button class="basket primary desktop" data-go="cart"><i data-icon="bag"></i><span id="sum">Корзина</span></button>
+</div></header>
+<main class="wrap">
+<section class="hero" aria-label="Новое меню">
+<div class="hero-copy"><div class="eyebrow"><span class="check"></span>Новое меню</div>
+<h1>Мощный <em>заезд</em></h1>
+<p>Роллы, пицца и стритфуд</p>
+<button data-go="start" class="primary order">Заказать еду</button></div>
+</section>
+<nav id="menu" class="controls" aria-label="Категории блюд">
+<button class="round allcats mobile" data-go="cats" aria-label="Все категории"><i data-icon="grid"></i></button>
+<div class="rail" id="categories"></div>
+<label class="search desktop"><i data-icon="search"></i><input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="Найти блюдо" aria-label="Найти блюдо"></label>
+<div id="mobile-search" hidden><label class="search"><i data-icon="search"></i><input id="mq" type="search" enterkeyhint="search" placeholder="Найти в меню" aria-label="Найти в меню" autocomplete="off"></label><button data-go="cancelSearch">Отмена</button></div>
+</nav>
+<div id="catalog"></div>
+<section class="reviews-link"><div><h2>Отзывы гостей</h2><button class="rating" data-go="reviews"><i data-icon="star"></i><b>5,0</b> <span>29 отзывов</span></button></div><div><b>Алёна</b><p>«Огромное спасибо вам за наш такой вкусный ужин. И отдельное спасибо за приложение, с ним намного удобнее сделать выбор».</p></div><button data-go="reviews" class="soft">Читать отзывы</button></section>
+</main>
+<footer><div class="wrap"><button data-go="about" class="brand"><img alt="О гараж-баре НИ車УЯСЕ" src="media/logo.webp"></button>
+<button data-go="about">О гараж-баре</button><button data-go="delivery">Доставка и самовывоз</button><button data-go="bonus">Кэшбэк и бонусы</button><a href="concept.html" target="_top">Было и стало</a><small>Демо · Без оплаты</small></div></footer>
+<nav class="mobile bottom" id="bottom" aria-label="Навигация"></nav>
+<button id="floatCart" data-go="cart" hidden></button>
+<dialog id="panel" aria-labelledby="modalHeading"><div id="view"></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+</body></html>
