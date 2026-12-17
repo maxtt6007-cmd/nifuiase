@@ -127,22 +127,25 @@ footer .wrap{flex-direction:column;align-items:flex-start;gap:22px;padding-top:3
 @media(max-width:335px){.redesign-link .check{display:none}}
 
 /* НИ車УЯСЕ — плавное появление. Скорость и расстояние */
-:root{--garage-time:480ms;--garage-rise:15px;--garage-curve:cubic-bezier(.2,.8,.2,1)}
+:root{--garage-time:700ms;--garage-rise:9px;--garage-curve:cubic-bezier(.27,.12,.23,1)}
 @keyframes garageEnter{from{opacity:0;transform:translateY(var(--garage-rise))}to{opacity:1;transform:translateY(0)}}
 @keyframes garageFade{from{opacity:0}to{opacity:1}}
 @media screen and (prefers-reduced-motion:no-preference){
  .hero,.redesign-link,.garage-enter{animation:garageEnter var(--garage-time) var(--garage-curve) var(--garage-wait,0ms) backwards}
- .redesign-link{--garage-wait:65ms}
+ .redesign-link{--garage-wait:80ms}
+ .food.garage-enter{--garage-time:620ms;--garage-rise:8px}
  .garage-ready:not(:focus-within){opacity:0}
  .garage-enter:focus-within{animation:none}
- dialog[open]{--garage-rise:10px;animation:garageEnter 270ms var(--garage-curve) backwards}
- dialog[open]::backdrop{animation:garageFade 220ms ease-out}
- #meter{transition:width .32s var(--garage-curve)}
- button:enabled:active{scale:.97}
- .shot img{transition:transform .48s var(--garage-curve)}
+ dialog[open]{--garage-rise:6px;animation:garageEnter 360ms var(--garage-curve) backwards}
+ dialog[open]::backdrop{animation:garageFade 310ms ease-in-out}
+ #meter{transition:width .42s var(--garage-curve)}
+ button{transition:background-color .23s ease,color .23s ease,scale .2s ease-out}
+ button:enabled:active{scale:.985;transition-duration:.15s,.15s,.1s}
+ #toast{transition:opacity .26s ease,transform .28s var(--garage-curve)}
+ .shot img{transition:transform .64s var(--garage-curve)}
 }
 @media (hover:hover) and (prefers-reduced-motion:no-preference){
- .detail:hover .shot img{transform:scale(1.065)}
+ .detail:hover .shot img{transform:scale(1.035)}
 }
 @media (prefers-reduced-motion:reduce){
  *,*::before,*::after,dialog::backdrop{animation:none!important;transition:none!important;scroll-behavior:auto!important}
@@ -597,14 +600,22 @@ function garageReveal(root,selector,skip=false){
  if(skip||typeof matchMedia!=='function'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  const targets=[...root.querySelectorAll(selector)];
  const show=(item,i)=>{
-   item.style.setProperty('--garage-wait',Math.min(i,3)*48+'ms');
+   item.style.setProperty('--garage-wait',Math.min(i,3)*55+'ms');
    item.classList.remove('garage-ready');
    item.classList.add('garage-enter');
-   const done=()=>{item.classList.remove('garage-enter');item.style.removeProperty('--garage-wait')};
-   item.addEventListener('animationend',done,{once:true});
+   const done=event=>{
+     if(event.target!==item||event.animationName!=='garageEnter')return;
+     item.removeEventListener('animationend',done);
+     item.removeEventListener('animationcancel',done);
+     item.classList.remove('garage-enter');
+     item.style.removeProperty('--garage-wait');
+   };
+   item.addEventListener('animationend',done);
+   item.addEventListener('animationcancel',done);
  };
  if(typeof IntersectionObserver!=='function'){targets.forEach(show);return}
  const observer=new IntersectionObserver(entries=>{
+   if(garageObserver!==observer)return;
    let order=0;
    for(const e of entries){
      if(!e.isIntersecting)continue;
@@ -775,7 +786,12 @@ document.addEventListener('click',e=>{
  const {go:a,id}=b.dataset;let f=product[id];
  switch(a){
  case 'home':selectCat(tabs[0],false);window.scrollTo(0,0);break;
- case 'start':selectCat(tabs[0]);break;
+ case 'start':
+  selectCat(tabs[0],false);
+  if(typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: no-preference)').matches){
+    $('#menu').scrollIntoView({block:'start',behavior:'smooth'});
+  }else menuTop();
+  break;
  case 'cats':browse();break;
  case 'cat':selectCat(id);break;
  case 'sub':sub=id;render();menuTop();{const t=$('.sub .active');if(t)t.parentElement.scrollLeft=t.offsetLeft-30}break;
