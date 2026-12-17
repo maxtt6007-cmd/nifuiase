@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>НИ車УЯСЕ — приложение до и после</title>
+<meta name="description" content="Гараж-бар в Минеральных Водах. Посмотрите 22 экрана приложения до и после редизайна и попробуйте собрать заказ.">
+<base href="https://maxtt6007-cmd.github.io/nifuiase/">
+<style>
+#garage-view{--brand:#ef382f;--canvas:#101011;--panel:#1a1a1d;--sub:#bcbcc2;--ink:#f7f7f9;container-type:inline-size}
+#garage-view *{box-sizing:border-box}
+#garage-view .controls17{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:0 0 12px}
+#garage-view .picker17{flex:1;min-width:145px;max-width:100%}
+#garage-view select{width:100%;max-width:100%}
+#garage-view .progress17{white-space:nowrap;margin-right:auto}
+#garage-view .narrow17{display:none}
+#garage-view .end17{justify-content:center;display:flex;margin-top:12px}
+#garage-view .g17stage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,2.4cqw,26px);max-width:730px;margin:12px auto 0}
+#garage-view .g17caption{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;gap:5px}
+#garage-view .g17side{min-width:0;width:100%;max-width:324px;margin:0 auto}
+#garage-view .g17wrap{container-type:inline-size;width:100%}
+#garage-view .g17card+.g17card{margin-top:32px;padding-top:22px;border-top:1px solid var(--border,#8886)}
+#garage-view .g17blurb{margin:0 auto 10px;display:grid;gap:4px;max-width:730px}
+#garage-view .g17blurb h3,#garage-view .g17blurb p{margin:0}
+#garage-view .g17phone{font:400 4.5cqw/1.29 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;position:relative;overflow:hidden;height:205cqw;padding:4cqw;border-radius:8cqw;box-shadow:0 0 0 1px #505054,0 3px 7px #0001;background:var(--canvas);color:var(--ink);isolation:isolate;text-align:left;overflow-wrap:break-word}
+#garage-view .g17phone :where(div,span,section,figure,header,small,em,b,strong,img){box-sizing:border-box;font-family:inherit;line-height:inherit;margin:0;letter-spacing:normal}
+#garage-view .g17phone img{max-width:100%;display:block}
+#garage-view .g17phone .orig17{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;background:#292929;z-index:5}
+#garage-view .g17phone .bar17{display:flex;gap:2.4cqw;align-items:center;justify-content:space-between}
+#garage-view .g17phone .logo17{width:31cqw;max-height:12cqw;object-fit:contain}
+#garage-view .g17phone .logofb17{font-weight:800;letter-spacing:.04em;border:1px solid currentColor;padding:.25em .4em;display:inline-block;font-size:4cqw}
+#garage-view .g17phone .red17{color:#ff534a}
+#garage-view .g17phone .sub17{font-size:4cqw;color:var(--sub)}
+#garage-view .g17phone .mini17{font-size:3.85cqw;color:var(--sub)}
+#garage-view .g17phone .big17{font-size:7.7cqw;font-weight:760;letter-spacing:-.036em;line-height:1.04;margin:4cqw 0 4cqw}
+#garage-view .g17phone .tit17{font-size:5.7cqw;font-weight:740;letter-spacing:-.02em;margin:4cqw 0 3cqw}
+#garage-view .g17phone .tap17{font-size:4.5cqw;line-height:1.12;font-weight:700;text-align:center;padding:4.1cqw 2.4cqw;border-radius:3.8cqw;background:var(--brand);color:white;margin:3.3cqw 0}
+#garage-view .g17phone .secondary17{background:#252528}
+#garage-view .g17phone .panel17{padding:4.2cqw;background:var(--panel);border-radius:4cqw;margin:3cqw 0}
+#garage-view .g17phone .strip17{display:flex;align-items:center;gap:3cqw;min-height:17cqw;padding:3.7cqw 0;border-bottom:1px solid #ffffff20}
+#garage-view .g17phone .strip17 strong{margin-left:auto;white-space:nowrap}
+#garage-view .g17phone .strip17 .sign17{color:#ef5349;width:7cqw;flex:none;text-align:center}
+#garage-view .g17phone .sign17 svg{height:5.4cqw;width:5.4cqw;vertical-align:middle}
+#garage-view .g17phone .tabs17{display:flex;align-items:center;padding:1cqw;gap:1cqw;background:#242427;border-radius:3.4cqw;margin:3.2cqw 0;font-weight:600;font-size:4cqw}
+#garage-view .g17phone .tabs17 span{padding:3cqw 1cqw;flex:1;text-align:center;white-space:nowrap;border-radius:2.9cqw}
+#garage-view .g17phone .active17{background:var(--brand);color:white}
+#garage-view .g17phone .heading17{display:flex;align-items:center;justify-content:space-between;gap:2cqw;margin:2.2cqw 0 4.4cqw}
+#garage-view .g17phone .heading17 b{font-size:6.85cqw;line-height:1.05;letter-spacing:-.035em}
+#garage-view .g17phone .orb17{display:grid;place-items:center;background:#262629;border-radius:50%;width:9cqw;height:9cqw;flex:none}
+#garage-view .g17phone .nav17{position:absolute;display:flex;justify-content:space-around;align-items:stretch;inset:auto 0 0;z-index:3;border-top:1px solid #37373a;background:#151517;padding:3.1cqw 0 4cqw}
+#garage-view .g17phone .nav17>span{display:flex;align-items:center;flex-direction:column;justify-content:center;gap:1.4cqw;font-size:3.45cqw;min-width:18%;color:#cacace}
+#garage-view .g17phone .nav17>span.hot17{color:#ff5146}
+#garage-view .g17phone .chips17{display:flex;gap:1.6cqw;align-items:center;white-space:nowrap;font-size:3.85cqw;margin:3.2cqw 0}
+#garage-view .g17phone .chips17 span{flex:none;padding:2.3cqw 3.5cqw;border-radius:3cqw;background:#242427}
+#garage-view .g17phone .chips17 span.sel17{background:var(--brand)}
+#garage-view .g17phone .hero17{position:relative;overflow:hidden;border-radius:4.8cqw;padding:4.2cqw 4cqw;height:53cqw;background:#080809;isolation:isolate;margin:3cqw 0}
+#garage-view .g17phone .back17{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:59% 55%;z-index:-2}
+#garage-view .g17old .back17{z-index:0}#garage-view .g17phone .hero17:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#050506 0%,#050506dc 26%,#05050600 78%);z-index:-1}
+#garage-view .g17phone .hero17 b{display:block;font:italic 950 8.3cqw/.96 "Arial Narrow",Arial,sans-serif;letter-spacing:-.047em;transform:scaleX(.82);transform-origin:left top;margin:2.2cqw 0}
+#garage-view .g17phone .hero17 .tap17{display:inline-block;margin-top:2.3cqw;font-size:4cqw;padding:2.9cqw 4.5cqw}
+#garage-view .g17phone .cut17{font-size:3.7cqw;font-weight:600;letter-spacing:.02em}
+#garage-view .g17phone .check17{display:inline-block;width:10cqw;height:3.5cqw;transform:skewX(-19deg);background:repeating-conic-gradient(#ff463c 0 25%,transparent 25% 50%) 0 0/3.5cqw 3.5cqw;margin-right:2cqw;vertical-align:middle}
+#garage-view .g17phone .grid17{display:grid;grid-template-columns:1fr 1fr;gap:3cqw;margin-top:2cqw}
+#garage-view .g17phone .food17{border-radius:4cqw;overflow:hidden;position:relative;background:#1a1a1d;display:flex;flex-direction:column;min-width:0}
+#garage-view .g17phone .shot17{background:#101010;position:relative;display:grid;place-items:center;height:32cqw;width:100%;overflow:hidden}
+#garage-view .g17phone .shot17 img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+#garage-view .g17phone .mealname17{font-size:4.07cqw;font-weight:650;padding:2.4cqw 2.7cqw .8cqw;line-height:1.13;min-height:11.9cqw}
+#garage-view .g17phone .price17{padding:1cqw 2.6cqw 2.5cqw;display:flex;align-items:center;justify-content:space-between;font-size:4.62cqw;font-weight:750;margin-top:auto}
+#garage-view .g17phone .plus17{background:#ef382f;display:grid;place-items:center;border-radius:2.5cqw;height:8cqw;min-width:8cqw;font-size:5.6cqw;font-weight:500;line-height:1}
+#garage-view .g17phone .heart17{position:absolute;right:2cqw;top:2cqw;background:#111b;display:grid;place-items:center;z-index:2;border-radius:50%;height:7.3cqw;width:7.3cqw}
+#garage-view .g17phone .heart17 svg{height:4.4cqw;width:4.4cqw}
+#garage-view .g17phone .qty17{display:flex;align-items:center;justify-content:space-between;gap:1.6cqw;padding:1.5cqw 2cqw;border-radius:2cqw;background:#343438;font-size:3.95cqw}
+#garage-view .g17phone .field17{border-radius:3cqw;display:block;padding:4cqw;background:#252529;color:#dbdbdf;margin:2.5cqw 0;font-size:4.2cqw;border:1px solid #3a3a3e}
+#garage-view .g17phone .ticket17{background:linear-gradient(118deg,#c1211e,#f3432d);border-radius:4.5cqw;margin:3cqw 0 5cqw;padding:5.4cqw 4cqw;font-weight:600;color:white}
+#garage-view .g17phone .ticket17 b{display:block;font-weight:850;font-size:8.6cqw;letter-spacing:-.045em;margin:1.6cqw 0}
+#garage-view .g17phone .stars17{color:#ffbd42;letter-spacing:.06em}
+#garage-view .g17phone .fixed17{position:absolute;bottom:18.8cqw;left:4cqw;right:4cqw;z-index:2;background:#101011}
+#garage-view .g17phone .word17{font-size:4.5cqw;margin:3cqw 0}
+#garage-view .g17phone .logoBox17{background:#070707;display:flex;align-items:center;justify-content:center;border-radius:4cqw;height:41cqw;margin-bottom:4cqw}
+#garage-view .g17phone .logoBox17 .logo17{width:62cqw;max-height:26cqw}
+#garage-view .g17phone .stack17{text-align:center;margin:24cqw 3cqw 3cqw}
+#garage-view .g17phone .stack17 svg{width:12cqw;height:12cqw}
+#garage-view .g17phone .line17{margin:3.8cqw -4cqw;height:1px;background:#ffffff1a}
+#garage-view .g17old{background:#2b2b2b;--panel:#2c2c2c;--brand:#862f25;--sub:#d6d6d6;border-color:#404040}
+#garage-view .g17old .tap17{border-radius:6cqw;font-weight:500}
+#garage-view .g17old .strip17{gap:3cqw;padding:2.6cqw 0;min-height:13cqw;font-size:4.9cqw}
+#garage-view .g17old .strip17 .sign17{color:white}
+#garage-view .g17old .food17{background:#2b2b2b;border-radius:2.5cqw}
+#garage-view .g17old .mealname17{min-height:13cqw;padding:1.8cqw 1cqw;font-weight:400}
+#garage-view .g17old .shot17{height:39cqw;border-radius:4.8cqw;background:#414141}
+#garage-view .g17old .chips17 span{background:#434343;border-radius:6cqw}
+#garage-view .g17old .chips17 .sel17{background:#862f25}
+#garage-view .g17old .logoBox17{height:53cqw;margin:4cqw 0}
+#garage-view .g17old .logoBox17 .logo17{width:78cqw;max-height:39cqw}
+#garage-view .g17old .big17{font-size:5.4cqw}
+#garage-view .g17old .tit17{font-size:5.4cqw}
+#garage-view .g17old .dim17{font-size:6.1cqw;color:#b8b8b8;text-align:center;margin:55cqw 3cqw 0}
+#garage-view .g17old .placeholder17{background:#444;color:#eee;font-size:4.2cqw;padding:4.1cqw 3.7cqw;border-radius:4cqw;margin:3cqw 0}
+#garage-view .g17old .badge17{position:absolute;right:5cqw;top:5cqw;color:#ddd}
+#garage-view .g17print{display:none}
+@container(max-width:554px){#garage-view .controls17 .picker17{flex-basis:100%}#garage-view .narrow17{display:flex;justify-content:center;gap:8px}#garage-view .g17stage{grid-template-columns:1fr}#garage-view:not(.g17all)[data-side=after] .g17before,#garage-view:not(.g17all)[data-side=before] .g17after{display:none}#garage-view .g17side{max-width:306px}}
+#garage-view.g17all .narrow17,#garage-view.g17all .controls17{display:none}
+@media print{#garage-view .controls17,#garage-view .narrow17,#garage-view .end17,#garage-view #pair17{display:none!important}#garage-view .g17print{display:block}#garage-view .g17stage{display:grid!important;grid-template-columns:1fr 1fr!important}#garage-view .g17side{display:block!important;max-width:290px}#garage-view .g17card{break-after:page;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}#garage-view .g17card:last-child{break-after:auto}}
+
+
+*{box-sizing:border-box}
+html{background:#121214;color:#f8f8fa;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color-scheme:dark;scroll-padding-top:12px}
+body{margin:0 auto;width:min(100%,812px);padding:24px clamp(13px,3vw,34px) 42px}
+a{color:inherit;text-underline-offset:4px}button,a,select{touch-action:manipulation}
+button,.btn,.form-select{border:1px solid #47474d;color:inherit;padding:10px 15px;min-height:44px;background:#242427;border-radius:12px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+button:disabled{opacity:.45;cursor:default}
+button:not(:disabled):hover,.btn[href]:hover,.form-select:hover{border-color:#f8f8fa}
+:focus-visible{outline:3px solid #ff9a88;outline-offset:3px}
+.btn-primary,[aria-pressed=true]{background:#e63128;border-color:transparent;color:white}
+.brand,.links,.try{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand img{width:128px;max-height:53px;object-fit:contain}
+.brand{font-size:14px}
+h1{font-size:clamp(28px,5vw,41px);line-height:1.04;letter-spacing:-.043em;margin:19px 0 10px}
+h3{font-size:clamp(19px,3.8vw,25px);letter-spacing:-.029em;line-height:1.14}
+.intro,.g17blurb p,footer{color:#c6c6ce;margin:4px 0}
+.intro{max-width:680px}
+.text-small,.progress17{font-size:14px;color:#b5b5bb}
+.progress17{font-variant-numeric:tabular-nums;padding:0 6px}
+.links{justify-content:flex-start;gap:14px 20px;margin:17px 0 22px;font-size:15px}
+.try{justify-content:center;gap:12px 24px;margin:15px auto 0;font-weight:600;font-size:14px}
+.try a{color:#ff887e}
+.sr-only{position:absolute;height:1px;width:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+#garage-view .controls17{padding:15px 0;border-top:1px solid #343438}
+#garage-view .g17blurb{margin:8px auto 14px}
+#garage-view .g17caption b{font-size:19px}
+#garage-view .g17after .g17caption b{color:#ff7166}
+#garage-view .g17wrap{box-shadow:0 8px 26px #0004;border-radius:26px}
+#garage-view .g17phone svg{display:inline-block;vertical-align:middle}
+#garage-view .g17stage{margin-top:19px}
+#garage-view .narrow17{margin:0 auto 15px;max-width:325px}
+#garage-view .narrow17 button{flex:1}
+#garage-view .end17{margin-top:22px}
+#garage-view:not(.g17all) .back-to-single{display:none}
+#garage-view .back-to-single{display:block;margin:10px auto 16px}
+#garage-view.g17all .g17stage{row-gap:20px}
+footer{padding-top:18px;border-top:1px solid #343438;font-size:14px;margin-top:24px}
+@media(max-width:490px){.brand img{width:107px}.btn,.form-select,button{padding:9px 12px}.links{column-gap:13px;font-size:14px}.text-small{font-size:13px}.g17blurb p,.intro{font-size:15px}}
+@page{size:A4 portrait;margin:13mm}
+@media print{
+html,body{background:#fff!important;color:#141418!important;color-scheme:light}
+body{padding:0;width:100%}header,footer,.try,#garage-view .back-to-single{display:none!important}
+#garage-view .g17card+.g17card{margin:0;padding:0;border:0}
+#garage-view .g17blurb{margin:0 0 16px;gap:8px}
+#garage-view .g17blurb:before{content:"НИ車УЯСЕ    /    ПРИЛОЖЕНИЕ ДО И ПОСЛЕ";font-size:12px;letter-spacing:.08em;font-weight:700;color:#aa271e;border-bottom:1px solid #ccc;padding-bottom:12px;margin-bottom:12px}
+#garage-view .g17blurb p,#garage-view .text-small{color:#50505b}#garage-view .g17after .g17caption b{color:#a7241a}
+#garage-view .g17wrap{box-shadow:none}#garage-view .g17stage{margin-top:26px}
+}
+</style></head>
+<body>
+<header>
+<div class="brand"><img src="logo.webp" alt="НИ車УЯСЕ"><button type="button" id="pdf">Печать / PDF</button></div>
+<h1>Приложение до и после</h1>
+<p class="intro">Как гость выбирает ужин, читает отзывы и оформляет заказ. Листайте 22 пары экранов или выберите раздел из списка.</p>
+<nav class="links" aria-label="Рабочий прототип">
+<a class="btn btn-primary" href="./" target="_blank" rel="noopener">Попробовать меню ↗</a>
+<a href="?show=cart" target="_blank" rel="noopener">Корзина на 1 160 ₽</a>
+<a href="?show=reviews" target="_blank" rel="noopener">Отзывы</a>
+</nav>
+</header>
+<main>
+<noscript>Для сравнения включите JavaScript в браузере.</noscript>
+<div id="garage-view" lang="ru">
+<button class="back-to-single" type="button" data-act="list">К просмотру по одному</button>
+<div class="viz-row controls17">
+  <label class="picker17"><span class="sr-only">Экран приложения</span><select class="form-select" aria-label="Экран приложения" data-screens></select></label>
+  <span class="tabular-nums progress17" data-count></span>
+  <button type="button" class="btn" data-act="prev">Назад</button>
+  <button type="button" class="btn btn-primary" data-act="next">Дальше</button>
+</div>
+<div class="viz-row narrow17"><button type="button" data-act="before" class="btn" aria-pressed="false">Было</button><button type="button" data-act="after" class="btn" aria-pressed="true">Стало</button></div>
+<div id="pair17" aria-live="polite"></div>
+<div class="viz-row end17"><button type="button" class="btn" data-act="list">Показать все 22 пары</button></div>
+</div>
+<script>
+(function(){
+const sections=[["home","Главная","Еда и цены видны сразу","Кэшбэк и вход занимали почти весь экран. Теперь гость может выбрать доставку, открыть отзывы или сразу перейти к блюдам."],["nav","Навигация","Пять разделов всегда под рукой","Раньше гость раскрывал длинное боковое меню. Теперь меню, отзывы, бонусы, корзина и профиль собраны внизу экрана."],["salad","Салаты и супы","Добавить блюдо можно прямо из меню","Рядом с ценой появилась кнопка «+». Вес указан в граммах, а цена в рублях. Состав открывается по нажатию на карточку."],["rolls","Роллы","Холодные и запечённые роллы собраны вместе","Гость открывает «Роллы» один раз и переключает виды внутри категории. Можно оставить все варианты для сравнения."],["pizza","Пицца","Пиццу можно сравнить по фото и цене","В исходном меню у «Ветчины и грибов» пустая карточка. В новом варианте видно блюдо, а в его описании можно выбрать сырный бортик."],["snack","Закуски","Две порции без перехода в корзину","Кнопка «+» превращается в счётчик. Если взять две порции картофеля по 180 ₽, панель корзины внизу сразу покажет 360 ₽."],["sauce","Соусы","Для каждого соуса есть фотография","В старом меню два соуса обозначены буквой «С». В прототипе видны порции, фотографии и цены. Дополнения можно выбрать и в корзине."],["reviews","Отзывы","Отзывы открываются с главной","Нажатие на рейтинг открывает оценки гостей. Фильтр «С текстом» оставляет отзывы с комментариями."],["cart","Корзина","Пустая корзина ведёт к выбору блюд","Гость видит, где выбрать еду и что корзина сохранится на устройстве. После добавления блюд можно менять количество и проверять сумму."],["zones","Доставка","Способ получения выбирают до оформления","Раньше первой открывалась карта разноцветных зон. Теперь можно сразу выбрать доставку или самовывоз."],["address","Адрес","Улица и дом вместо поиска на карте","В форму можно подставить пример адреса. Расчёт времени и стоимости доставки появится после подключения тарифов бара."],["stores","Выбор заведения","Адрес виден без поиска по заведениям","Для единственной точки в городе больше не нужно открывать список с поиском и фильтрами. Адрес виден при выборе самовывоза."],["pickup","Самовывоз","Адрес можно открыть в Яндекс Картах","На снимке из приложения карта загрузилась частично. В новой карточке есть полный адрес, ссылка на карту и телефон."],["login","Регистрация","Гость может начать без регистрации","В форме нужно было заполнять несколько полей. Теперь меню, избранное и корзина доступны без создания аккаунта."],["profile","Профиль","Избранное, бонусы и доставка в одном месте","В профиле гостя видны полезные действия. Личные данные не нужны, чтобы сохранить любимые блюда или проверить способ получения."],["orders","История заказов","Пробный заказ можно повторить","В приложении история требовала подтверждения телефона. В прототипе последний пробный заказ можно снова добавить в корзину на том же устройстве."],["promoentry","Кэшбэк","До кэшбэка одно нажатие","Раньше условия приходилось искать во вкладке Promo на странице бара. Теперь «Бонусы» открываются прямо из нижнего меню."],["bonus","Уровни","У каждого уровня видны порог и ставка","Плакат с мелким текстом заменили четырьмя строками. Гость видит, при какой сумме покупок кэшбэк вырастет с 3 до 5 и 7%."],["promo","Акции","Условия программы собраны в одном месте","Отдельная страница Promo была пустой, хотя в карточке бара уже показывали кэшбэк. В новом меню условия доступны в разделе бонусов."],["news","Новости","Из объявления можно сразу выбрать еду","Пустой раздел новостей убрали из навигации. Баннер «Мощный заезд» на главной ведёт прямо к блюдам."],["messages","Сообщения","Связь с баром без пустого раздела","Если возник вопрос, в карточке бара можно нажать на номер и позвонить. Чат и уведомления в прототипе не подключены."],["about","О заведении","О заведении можно узнать с главной","Нажатие на город открывает адрес, телефон, отзывы и условия получения заказа. Длинные вкладки не перекрывают нужные действия."]],originals={"home":"home","pizza":"menu","reviews":"reviews","address":"delivery","cart":"cart","bonus":"bonus"},assets={"febe6823":"./febe6823.webp"},foods={"25634320":["Сет А888РА 26",1850,"32 шт."],"febe6823":["Филадельфия",510,"8 шт."],"p11":["Калифорния с лососем",460,"8 шт."],"f3d50cb0":["Канада",460,"8 шт."],"0632759c":["Камаро",710,"8 шт."],"7c9d3461":["Филадельфия с манго",590,"8 шт."],"be4f8731":["Сендай",460,"8 шт."],"92bd2aaf":["Калифорния",390,"8 шт."],"987e5113":["Хитачи",490,"8 шт."],"0725e510":["Ронин",490,"8 шт."],"e51c0f4b":["Калифорния с креветкой",420,"8 шт."],"a2923493":["Запечённый с лососем",550,"8 шт."],"4d5ab159":["Спайси с креветками",520,"8 шт."],"980a5ef1":["Осака",490,"8 шт."],"be67fd67":["Кайдо",420,"8 шт."],"b4fe18d8":["Дрифт",590,"8 шт."],"1980ffd5":["Сяке темпура",550,"8 шт."],"e4b1a3d0":["Эби темпура",490,"8 шт."],"fcbae5cc":["Катана",660,"8 шт."],"b7505f2d":["Маки с лососем",230,"6 шт."],"e8a9019d":["Маки с огурцом",190,"6 шт."],"f5179f37":["Маки хот с лососем",300,"6 шт."],"a219ddfb":["Маки хот с креветками",300,"6 шт."],"p0":["Пепперони",650,"600 г"],"p1":["Маргарита",650,"600 г"],"p2":["Сырный цыплёнок",710,"600 г"],"p3":["Ветчина и грибы",750,"700 г"],"0afcbf4f":["Гаражная",830,"700 г"],"2a1f5927":["Мехико",830,"700 г"],"4fdf1e6d":["Груша и горгонзола",830,"700 г"],"8c0af316":["Фирменная пицца",1069,"700 г"],"6dd1ec51":["Сет МВО77726",960,"16 шт."],"b8c58b05":["Сет 1000АА 26",980,"16 шт."],"8e287320":["Сет М303МК26",1850,"32 шт."],"fee39fdd":["Сет С911ОС 26",1750,"27 шт."],"8175b72f":["Сет А070ДИ 26",2570,"48 шт."],"4a56c690":["Сет Г999АЗ 26",5460,"96 шт."],"3e6b4fca":["Вок с говядиной",520,"275 г"],"6a971ff5":["Вок с курицей",410,"275 г"],"03cba655":["Вок с креветкой",610,"305 г"],"ac210a53":["Вок «Веган»",370,"205 г"],"fries":["Картофель фри",180,"110 г"],"nuggets":["Наггетсы",220,"6 шт."],"rings":["Луковые кольца",270,"9 шт."],"sticks":["Сырные палочки",280,"6 шт."],"d3a1e8c8":["Мидии запечённые",390,"5 шт."],"d2c923e5":["Креветки спринг",490,"6 шт."],"b2a24ca1":["Креветки в обвесе",690,"5 шт."],"p5":["Том ям",630,"495 г"],"p4":["Том ям с курицей и креветками",590,"480 г"],"af61b949":["Поке с лососем",690,"390 г"],"d6f28dbc":["Поке с креветками",630,"400 г"],"46c1fd65":["Поке с курицей",490,"400 г"],"aa3f0c5a":["Хрустящий баклажан",530,"300 г"],"8b0cf556":["Сливочный с креветками",630,"330 г"],"dfd5f26a":["Курица НИ車УЯСЕ",530,"300 г"],"b0e9ba31":["Креветки НИ車УЯСЕ",650,"300 г"],"b25ab415":["Ньокки том ям",690,"390 г"],"c9729a86":["Ньокки с курицей и грибами",590,"390 г"],"af5c75c5":["Ньокки с креветками",690,"350 г"],"defc5dbd":["Барчетта песто и креветка",580,"300 г"],"07fa0623":["Барчетта пепперони",430,"300 г"],"5f0f8bff":["Соус сырный",60,"50 г"],"c6aff918":["Фирменный соус",60,"50 г"],"p8":["Соус «Цезарь»",90,"50 г"],"p9":["Карамельный унаги",90,"50 г"],"p10":["Маракуйя терияки",90,"50 г"],"117d09de":["Приборы",70,"1 набор"],"b0eab8ed":["Имбирь",30,"1 порция"],"4a5a35fc":["Васаби",30,"1 порция"],"773abd81":["Соевый соус",30,"1 порция"]},cdn="./";
+const icons={"x":"M5 5 19 19M5 19 19 5","search":"M18 10.5A7.5 7.5 0 1 1 3 10.5 7.5 7.5 0 1 1 18 10.5ZM16 16l5 5","map-pin":"M12 22S4 15 4 10a8 8 0 0 1 16 0c0 5-8 12-8 12ZM9 10a3 3 0 1 0 6 0 3 3 0 1 0-6 0","bike":"M5 16m-3 0a3 3 0 1 0 6 0 3 3 0 1 0-6 0M19 16m-3 0a3 3 0 1 0 6 0 3 3 0 1 0-6 0M5 16h8l4-7M19 16 15 4h-3M2 9h8l1.4 6M3 6h5","phone":"M5 3H3c0 11 7 18 18 18v-5l-5-2-2 2-6-6 2-2-2-5H5Z","heart":"M12 21S2 15.1 2 8.6C2 3.3 8.6 1.4 12 6.4 15.4 1.4 22 3.3 22 8.6 22 15.1 12 21 12 21Z","shopping-bag":"M4.6 7h14.8l1.2 12a2.1 2.1 0 0 1-2.2 2.2H5.6A2.1 2.1 0 0 1 3.4 19L4.6 7ZM8.5 10V6a3.5 3.5 0 1 1 7 0v4","store":"M4 11v10h16V11M4 3h16l2 6c0 3-5 3-5 0 0 3-5 3-5 0 0 3-5 3-5 0 0 3-5 3-5 0zM10 21v-6h5v6","flag":"M5 22V3q4-2 8 0t8 0v11q-4 2-8 0t-8 0","gift":"M3 8h18v5H3zM5 13v8h14v-8M12 8v13M12 8c0-6-6-7-6-3 0 2 2 3 6 3Zm0 0c0-6 6-7 6-3 0 2-2 3-6 3Z","pizza":"M3 21 8 3Q19 5 21 16ZM7 7q8 1.5 10 10M10 12h.2M12 15h.2M7 16h.2","user":"M16.2 7.1a4.2 4.2 0 1 1-8.4 0 4.2 4.2 0 1 1 8.4 0ZM4 21v-1a8.1 6 0 0 1 16 0v1","utensils":"M5 3v6a3 3 0 1 0 6 0V3M8 3v18M19 21V3c-3 0-5 6-5 10h5","message-circle":"M20 17c0 1-1 2-2 2h-7l-6 3v-4c-2 0-3-1-3-3V6c0-2 1-3 3-3h13c2 0 3 1 3 3v9c0 1 0 1-1 2ZM7 9h9m-9 4h5","message-square":"M20 17c0 1-1 2-2 2h-7l-6 3v-4c-2 0-3-1-3-3V6c0-2 1-3 3-3h13c2 0 3 1 3 3v9c0 1 0 1-1 2ZM7 9h9m-9 4h5","history":"M12 3a9 9 0 1 0 9 9 9 9 0 0 0-9-9ZM12 7v5l4 2","menu":"M3 5h18M3 12h18M3 19h18","chevron-left":"M15 4 7 12l8 8","book-open":"M12 6Q6 2 2 5v15q4-3 10 0 6-3 10 0V5q-5-3-10 1v14","map":"M3 6 9 3l6 3 6-3v15l-6 3-6-3-6 3ZM9 3v15M15 6v15","house":"M2 11 12 3l10 8M5 9v12h14V9M10 21v-7h4v7","shopping-cart":"M2 3h3l3 13h11l3-10H6M9 19a1 1 0 1 0 .1 0M18 19a1 1 0 1 0 .1 0","receipt":"M4 3l4 2 4-2 4 2 4-2v18l-4-2-4 2-4-2-4 2ZM8 10h8m-8 4h4","megaphone":"M3 9h6l11-5v16L9 15H3ZM7 15l2 7h3l-2-7M9 9v6","newspaper":"M3 4h18v16H3zM7 8h10M7 12h4M7 16h4M15 12h2v4h-2Z","mail":"M2 5h20v14H2zM2 6l10 8L22 6","log-out":"M10 3H3v18h7M9 12h13m-5-5 5 5-5 5","bell":"M3 17q2-3 2-8a7 7 0 1 1 14 0q0 5 2 8ZM10 21h4","cake":"M3 10h18v10H3zM8 6v4m4-4v4m4-4v4M3 14q3 4 6 0 3 4 6 0 3 4 6 0","credit-card":"M2 5h20v14H2zM2 10h20M6 15h3","qr-code":"M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM15 15h1v2h5v4m-6 0h1m5-9v1M12 6v6H7"};
+function makeScreen(key,old){
+const image=(k,alt,cl='')=>'<img class="'+cl+'" alt="'+alt+'" src="'+(assets[k]||cdn+k+'.webp')+'">';
+const symbol=k=>'<span class="sign17"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+icons[k]+'"></path></svg></span>';
+const top=(a,b)=>'<div class="bar17">'+a+b+'</div>';
+const cap=t=>'<div class="tit17">'+t+'</div>',note=t=>'<div class="sub17">'+t+'</div>',mini=t=>'<div class="mini17">'+t+'</div>';
+const panel=t=>'<div class="panel17">'+t+'</div>',act=(t,soft=false)=>'<div class="tap17'+(soft?' secondary17':'')+'">'+t+'</div>';
+const word=t=>'<div class="word17">'+t+'</div>',amount=t=>'<div class="big17">'+t+'</div>';
+const row=(k,t,s='',v='')=>'<div class="strip17">'+symbol(k)+'<div>'+t+(s?mini(s):'')+'</div><strong>'+v+'</strong></div>';
+const tab=(items,current=0)=>'<div class="tabs17">'+items.map((t,i)=>'<span class="'+(i===current?'active17':'')+'">'+t+'</span>').join('')+'</div>';
+const chips=(items,current=0)=>'<div class="chips17">'+items.map((t,i)=>'<span class="'+(i===current?'sel17':'')+'">'+t+'</span>').join('')+'</div>';
+const logo=image('logo','НИ車УЯСЕ','logo17'),logoBox='<div class="logoBox17">'+logo+'</div>';
+const head=t=>'<div class="heading17"><b>'+t+'</b><span class="orb17">'+symbol('x')+'</span></div>';
+const ohead=(t,back=false)=>'<div style="padding:3cqw 0 6cqw">'+top(symbol(back?'chevron-left':'menu'),'<b style="font-size:5.2cqw">'+t+'</b><span style="width:5cqw"></span>')+'</div>';
+const stars='<span class="stars17">★★★★★</span>';
+const bar=top(logo,'<div style="font-size:3.85cqw"><b>Минеральные Воды</b><div style="margin-top:0.6cqw"><span class="stars17">★</span> 5,0 · 29 отзывов</div></div><span class="orb17">'+symbol('search')+'</span>');
+const nav=(idx=0)=>'<div class="nav17">'+['Меню','Отзывы','Бонусы','Корзина','Профиль'].map((t,i)=>'<span class="'+(idx===i?'hot17':'')+'">'+symbol(['utensils','message-square','gift','shopping-bag','user'][i])+t+'</span>').join('')+'</div>';
+const pinned=t=>'<div class="fixed17">'+act(t)+'</div>';
+const hero='<div class="hero17">'+image('track','','back17')+'<span class="cut17"><span class="check17"></span>Новое меню</span><b>МОЩНЫЙ<br><span class="red17">ЗАЕЗД</span></b><span class="cut17">Роллы, пицца и стритфуд</span><br>'+act('Заказать еду')+'</div>';
+const switcher=(i=0)=>tab(['Доставка','Самовывоз'],i);
+const food=(id)=>{const [name,price,size]=foods[id],blank=old&&['p3','p9','p10'].includes(id);
+return '<div class="food17"><div class="shot17">'+(blank?(id==='p3'?'':'С'):image(id,name))+(old?'':'<span class="heart17">'+symbol('heart')+'</span>')+'</div><div class="mealname17">'+(old&&id.startsWith('p')&&['p0','p1','p2','p3'].includes(id)?'Пицца ':'')+name+'</div><div class="mini17" style="padding-left:2.5cqw">'+(old?size.replace(' г',' g').replace(' шт.',' pcs'):size)+'</div>'+(old?'<div style="margin:2cqw 0 0;padding:2cqw 0;text-align:center;border-radius:4cqw;background:#862f25;font-weight:700">'+price+' RUB</div>':'<div class="price17">'+price+' ₽'+(key==='snack'&&id==='fries'?'<span class="qty17">− &nbsp;2&nbsp; +</span>':'<span class="plus17">+</span>')+'</div>')+'</div>'};
+const grid=ids=>'<div class="grid17">'+ids.map(food).join('')+'</div>';
+const groups={
+salad:['Салаты',['aa3f0c5a','8b0cf556'],['Салаты','Супы','Роллы','Ньокки']],
+rolls:['Роллы',['febe6823','be4f8731','f3d50cb0','987e5113'],['Роллы Холодные','Роллы Запеченные']],
+pizza:['Пицца',['p0','p1','p2','p3'],['Барчетты','Пиццы','Закуски','Соусы']],
+snack:['Закуски',['fries','nuggets','rings','sticks'],['Закуски','Соусы','Роллы Холодные']],
+sauce:['Соусы',['p8','p9','p10','5f0f8bff'],['Соусы','Роллы Холодные','Запеченные']]
+};
+const menu=(g)=>{const [title,ids,tokens]=g;const selected=key==='pizza'?1:0;const originals=key==='pizza'?['p1','p0','p2','p3']:key==='sauce'?ids.slice(0,3):key==='rolls'?['p11',...ids.slice(1)]:ids;
+if(old)return ohead('Минеральные Воды')+chips(tokens,selected)+cap(key==='pizza'?'Пиццы':title)+grid(originals)+(key==='salad'?cap('Супы')+grid(['p4','p5']):'');
+const selectedChips=key==='rolls'?['Все','Холодные','Запечённые','Жареные']:key==='pizza'?['Все меню','Роллы','Пицца','Сеты']:tokens;
+return bar+amount(title)+chips(selectedChips,key==='pizza'?2:0)+grid(ids)+(key==='salad'?cap('Супы')+grid(['p4','p5']):'')+(key==='snack'?pinned('Корзина · 2 &nbsp;&nbsp;&nbsp; 360 ₽'):'')+nav()};
+const languages=([a,b,c,d],i)=>chips([a,b,c,d],i);
+const phone='+7 980 999-69-69',locationText='пр-т 22-го Партсъезда, 95',city='Минеральные Воды';
+const contact=row('map-pin',city+', '+locationText,'Посмотреть на Яндекс Картах')+row('phone',phone);
+const about=head('О гараж-баре')+logoBox+word('Гараж-бар в Минеральных Водах с атмосферой японской автокультуры. Готовим роллы, пиццу, вок и стритфуд.')+contact+row('message-circle','Отзывы гостей','5,0 · 29 отзывов')+row('bike','Доставка и самовывоз')+nav(4);
+const profileTitle=head('Профиль')+panel(note('Гостевой режим. Меню, избранное и корзина доступны без регистрации.'));
+const profileBody=row('heart','Избранное','Сюда попадут блюда с сердечком')+row('gift','Бонусная программа','300 бонусов на старте')+row('map-pin','Способ получения','Доставка')+row('store','О гараж-баре');
+const bonus=head('Бонусы')+'<div class="ticket17"><span class="check17" style="filter:brightness(0) invert(1)"></span><b>300 бонусов</b>На старте · 300 бонусов = 300 ₽</div>'+cap('Как растёт кэшбэк')+note('Статус зависит от суммы покупок в гараж-баре.')+row('flag','Пешеход','Стартовый уровень','300 бонусов')+row('flag','Пассажир','от 10 000 ₽','3%')+row('flag','Водитель','от 20 000 ₽','5%')+row('flag','Драйвер вкуса','от 40 000 ₽','7%')+pinned('Выбрать блюда')+nav(2);
+const home=bar+switcher()+hero+chips(['Все меню','Роллы','Пицца','Сеты'])+cap('Хиты меню <span class="red17">///</span>')+grid(['febe6823','p0'])+nav();
+const field=t=>'<div class="field17">'+t+'</div>';
+const receive=(take=false,example=false)=>head('Получение заказа')+switcher(take?1:0)+(take?panel(row('map-pin',locationText,city+' · Гараж-бар НИ車УЯСЕ')):cap('Улица и дом в Минеральных Водах')+field(example?'ул. Пушкина, 10':'Например, ул. Пушкина, 10')+word('<span class="red17">Взять адрес из примера</span>')+note('В демо нет расчёта зон и тарифа.')+word('<u>Зоны на сайте бара</u>'))+act('Готово')+nav(3);
+const shortReview='Огромное спасибо вам за наш такой вкусный ужин. И отдельное спасибо за приложение, с ним намного удобнее сделать выбор.';
+const reviewCard=(who,comment='')=>panel(top('<div><b>'+who+'</b>'+mini('14 декабря 2026')+'</div>',stars)+(comment?word(comment):''));
+const oldTabs=(i)=>ohead('About us',true)+languages(['Info','Schedu…','Reviews','Promo'],i)+'<div class="line17"></div>';
+const oldEmpty=(heading,msg,sym='')=>ohead(heading)+'<div style="text-align:center;margin-top:71cqw">'+(sym?'<div class="stack17" style="margin-top:0">'+symbol(sym)+'</div>':'')+word(msg)+'</div>';
+let html='';
+if(groups[key])html=menu(groups[key]);
+else if(!old)switch(key){
+case 'home': case 'news':html=home;break;
+case 'nav':html=bar+switcher()+chips(['Все меню','Роллы','Пицца','Сеты'])+cap('Хиты меню <span class="red17">///</span>')+grid(['febe6823','p0','fries','p5'])+nav();break;
+case 'reviews':html=head('Отзывы гостей')+panel(top(amount('5,0'),'<div>'+stars+mini('29 отзывов о гараж-баре')+'</div>'))+tab(['Все оценки','С текстом'],1)+reviewCard('Алёна',shortReview)+note('В демо доступны 5 оценок из 29, одна из них с комментарием.')+pinned('Перейти в меню')+nav(1);break;
+case 'cart':html=head('Корзина')+'<div class="stack17">'+symbol('shopping-bag')+cap('Что закажем?')+note('Добавьте блюда из меню. Корзина сохранится на этом устройстве.')+act('Выбрать блюда')+'</div>'+nav(3);break;
+case 'zones':html=receive();break;
+case 'address':html=receive(false,true);break;
+case 'stores':html=receive(true);break;
+case 'pickup':html=head('О гараж-баре')+logoBox+cap('Минеральные Воды')+contact+row('bike','Доставка и самовывоз')+row('message-circle','Отзывы гостей','5,0 · 29 отзывов')+nav(4);break;
+case 'login':html=profileTitle+profileBody+nav(4);break;
+case 'profile':html=profileTitle+profileBody.replace('Сюда попадут блюда с сердечком','Сохранено · 2')+nav(4);break;
+case 'orders':html=head('Профиль')+row('map-pin','Способ получения','Самовывоз')+row('store','О гараж-баре')+cap('Последний пробный заказ')+panel(row('utensils','Филадельфия','1 порция','510 ₽')+row('pizza','Пепперони','1 пицца','650 ₽')+top(cap('Итого'),cap('1 160 ₽')))+act('Повторить за 1 160 ₽')+nav(4);break;
+case 'promoentry':html=bar+switcher()+hero+chips(['Все меню','Роллы','Пицца','Сеты'])+cap('Хиты меню')+grid(['febe6823','p0'])+nav(2);break;
+case 'bonus':case 'promo':html=bonus;break;
+case 'messages':case 'about':html=about;break;
+}
+else switch(key){
+case 'home':html=ohead('Main')+'<div style="background:linear-gradient(130deg,#17151b,#494532);padding:17cqw 2cqw 4cqw;text-align:center;border-radius:4cqw"><span style="font-size:14cqw;opacity:.65">PROMO</span>'+cap('Кэшбэк')+'</div>'+panel('<div class="stack17" style="margin-top:5cqw">'+symbol('store')+'</div>'+cap('Our places')+note('✓ 1 opened now'))+act('LOGIN');break;
+case 'nav':html='<div style="background:linear-gradient(120deg,#080808,#231611);position:absolute;inset:0 24% 0 0;padding:7cqw 4cqw">'+logo+['Main','Menu','Delivery zones','Shopping cart','Orders','My Profile','Promo','News','About us','Messages','Logout'].map((t,i)=>row(['house','book-open','map','shopping-cart','receipt','user','megaphone','newspaper','store','mail','log-out'][i],t)).join('')+word('Legal Information')+'</div>';break;
+case 'reviews':html=oldTabs(2)+cap('Average Rating  ★ 5,0')+word('29 reviews')+reviewCard('Виктория')+reviewCard('Алёна',shortReview)+reviewCard('Лина');break;
+case 'cart':html=ohead('Shopping cart',true)+'<div class="stack17" style="margin-top:68cqw">'+symbol('shopping-cart')+cap('Cart is empty')+act('Begin shopping')+'</div>';break;
+case 'zones':case 'address':case 'pickup':html='<div style="position:absolute;inset:0;background:#efefed;color:#282828;overflow:hidden">'+image('delivery','Карта зон доставки','back17')+'<div style="position:absolute;inset:0;display:grid;place-content:center;background:#17171b11">'+(key==='zones'?'<div style="width:39cqw;height:62cqw;overflow:hidden;border-radius:2cqw;position:relative;box-shadow:0 0 0 1px #999">'+image('delivery','Зоны доставки','back17')+'</div>':key==='pickup'?'<div style="background:#fff;border-radius:8cqw;padding:4cqw">'+symbol('map-pin')+' НИ車УЯСЕ</div>':'')+'</div><div style="position:relative;margin:3cqw;color:#fff">'+tab(['Delivery zon…','Stores'],key==='pickup'?1:0)+'</div><div style="position:absolute;bottom:4cqw;right:4cqw;background:white;color:#101011;padding:1cqw 2cqw">Yandex Maps</div></div>';break;
+case 'stores':html=ohead('Stores',true)+note('Select where to order from')+field('Search')+'<div style="padding:0 2cqw 4cqw;border:1px solid #ddd;border-radius:3cqw">'+logoBox+top(cap('Гараж-бар НИ車УЯСЕ'),'<span>★ 5,0</span>')+word(locationText+', Минеральный Воды')+top(note('1,5 km'),'<span style="border-radius:8cqw;background:#862f25;padding:1.6cqw 3cqw">open</span>')+'</div>';break;
+case 'login':html='<div style="position:absolute;inset:0;background:linear-gradient(155deg,#090909 40%,#4a201c);padding:14cqw 6cqw 0">'+['+7　••• •••-••-••','Имя','Фамилия','E-mail','Дата рождения','••••••••'].map(t=>'<div class="placeholder17">'+t+'</div>').join('')+mini('□　Confirm, that you agree to the terms specified in our Privacy Policy')+word('Please make sure your date of birth is correct. Once saved, it cannot be changed.')+top('<div style="flex:1">'+act('Back')+'</div>','<div style="flex:1">'+act('Sign Up')+'</div>')+'</div>';break;
+case 'profile':html=ohead('Profile')+panel(top('<div></div>','<div style="padding:6cqw;background:#862f25;border-radius:3cqw">'+symbol('qr-code')+'</div>'))+'<div style="display:flex;justify-content:space-between;font-size:4cqw;text-align:center;padding:4cqw 0">'+['Messages','Orders','Addresses'].map((a,i)=>'<div>'+symbol(['bell','history','map-pin'][i])+'<br>'+a+'</div>').join('')+'</div>'+row('user','Имя скрыто')+row('mail','•••@•••')+row('cake','•• ••••')+row('phone','+7 ••• •••-••-••')+row('credit-card','My Cards')+row('log-out','Logout')+word('<span class="red17">Delete account</span>');break;
+case 'orders':html=ohead('Orders')+'<div class="dim17">Contact not confirmed: You need to confirm phone number to sync your previous history.'+act('Confirm phone number')+'</div>';break;
+case 'promoentry':html=oldTabs(3)+cap('Кэшбэк')+word('1 этап: 300 р= 300 бонусов')+word('ПЕШЕХОД ...');break;
+case 'bonus':html=ohead('Promo',true)+panel(cap('ПРОГРАММА ЛОЯЛЬНОСТИ')+note('Пешеход　Пассажир　Водитель　Драйвер вкуса'))+amount('Кэшбэк')+word('1 этап: 300 р= 300 бонусов<br>ПЕШЕХОД')+word('2 этап: пассажир - 3% кэшбэка (от 10.000 р)')+word('3 этап: водитель - 5% кэшбэка (от 20.000 р)')+word('4 этап: Драйвер вкуса - 7% кэшбэка (от 40.000 р)');break;
+case 'promo':html=oldEmpty('Promo','There are no promo at the moment.');break;
+case 'news':html=oldEmpty('News','There are no news at the moment.','newspaper');break;
+case 'messages':html=oldEmpty('Messages','No messages at the moment');break;
+case 'about':html=oldTabs(0)+logoBox+row('phone','+79809996969')+row('house','пр-кт 22 Партсъезда, 95, Минеральный Воды')+row('mail','niuyase.026@yandex.ru')+cap('Гараж-бар НИ車УЯСЕ')+word('Первый дерзкий гараж-бар в стиле JDM, где эстетика дорогого японского автотюнинга миксуется с понятным премиальным стритфудом.');break;
+}
+const file=old&&originals[key];
+if(file)html+=image(file,'Снимок из приложения','orig17');
+return html
+}
+
+const outer=document.getElementById('garage-view'),$=s=>outer.querySelector(s);
+const mount=$('#pair17'),pick=$('[data-screens]'),count=$('[data-count]'),next=$('[data-act=next]'),prev=$('[data-act=prev]'),all=$('.end17 button');
+let active=0,expanded=false;
+pick.innerHTML=sections.map(([key,title],i)=>'<option value="'+i+'">'+title+'</option>').join('');
+function demoLink(key){
+const dest={
+home:['home','Открыть главную'],nav:['menu','Выбрать блюдо'],salad:['dish','Открыть пример карточки блюда'],pizza:['menu','Попробовать меню'],rolls:['dish','Посмотреть состав ролла'],snack:['menu','Выбрать закуску'],sauce:['cart','Посмотреть дополнения в корзине'],reviews:['reviews','Открыть отзывы'],cart:['cart','Проверить заказ на 1 160 ₽'],zones:['delivery','Выбрать способ получения'],address:['delivery','Попробовать ввод адреса'],pickup:['delivery','Выбрать самовывоз'],stores:['delivery','Открыть выбор доставки и самовывоза'],orders:['cart','Собрать пробный заказ'],bonus:['bonus','Посмотреть уровни'],promoentry:['bonus','Открыть бонусы'],promo:['bonus','Проверить условия']
+}[key]||['home','Открыть прототип'];
+return '<div class="try"><a target="_blank" rel="noopener" href="?show='+dest[0]+'">'+dest[1]+' ↗</a></div>'
+}
+const card=i=>{
+const [key,label,headline,sub]=sections[i];
+return '<div class="g17card"><div class="g17blurb">'+(expanded?'<span class="text-small">'+(i+1)+' / 22 · '+label+'</span>':'')+'<h3>'+headline+'</h3><p>'+sub+'</p></div><div class="g17stage">'+[true,false].map(old=>'<div class="g17side g17'+(old?'before':'after')+'"><div class="g17caption"><b>'+(old?'Было':'Стало')+'</b><span class="text-small text-muted">'+(old?(originals[key]?'Снимок приложения':'Макет по снимку'):'Новый интерфейс')+'</span></div><div class="g17wrap"><div class="g17phone '+(old?'g17old':'g17new')+'" role="img" aria-label="'+label+' · '+(old?'исходная версия':'редизайн')+'">'+makeScreen(key,old)+'</div></div></div>').join('')+'</div>'+demoLink(key)+'</div>';
+};
+function choose(side){
+outer.dataset.side=side;
+for(const s of ['before','after'])$('[data-act='+s+']').setAttribute('aria-pressed',String(side===s));
+}
+function draw(i){
+active=(i+sections.length)%sections.length;
+pick.value=String(active);
+count.textContent=(active+1)+' / '+sections.length;
+next.textContent=active===sections.length-1?'В начало':'Дальше';
+prev.disabled=active===0;
+outer.classList.toggle('g17all',expanded);
+try{window.history.replaceState(null,'','#'+(expanded?'all':sections[active][0]))}catch{}
+mount.innerHTML=expanded?sections.map((_,j)=>card(j)).join(''):card(active);
+all.textContent=expanded?'К просмотру по одному':'Показать все 22 пары';
+;
+}
+outer.addEventListener('error',function(e){
+const im=e.target;
+if(im.tagName!=='IMG')return;
+if(im.classList.contains('orig17')){
+ im.closest('.g17side').querySelector('.g17caption span').textContent='Макет по снимку';
+ im.remove();return;
+}
+if(im.classList.contains('back17')&&im.closest('.hero17')){if(im.getAttribute('src')===assets.febe6823){im.remove();return;}im.src=assets.febe6823;im.style.objectPosition='right center';im.style.width='64%';im.style.left='36%';return;}
+const alt=im.alt;
+const host=im.parentElement;
+im.remove();
+if(host.classList.contains('shot17')){host.style.background='linear-gradient(130deg,#17171a,#3a1e1c)';host.insertAdjacentHTML('afterbegin','<span style="font-size:4cqw;padding:4cqw;color:#e5e5e7;text-align:center">'+alt+'</span>');}
+},true);
+outer.addEventListener('click',e=>{
+const target=e.target.closest('[data-act]');if(!target)return;
+const a=target.dataset.act;
+if(a==='prev')draw(active-1);
+else if(a==='next')draw(active+1);
+else if(a==='list'){expanded=!expanded;draw(active);outer.scrollIntoView({block:'start'});}
+else choose(a);
+});
+pick.addEventListener('change',()=>draw(+pick.value));
+outer.addEventListener('keydown',e=>{if(expanded||e.target===pick||e.altKey||e.ctrlKey||e.metaKey)return;if(e.key==='ArrowRight')draw(active+1);if(e.key==='ArrowLeft'&&active>0)draw(active-1)});
+function preparePrint(){if($('.g17print'))return;let stage=document.createElement('div');stage.className='g17print';let old=expanded;expanded=true;stage.innerHTML=sections.map((_,i)=>card(i)).join('');expanded=old;outer.appendChild(stage);}
+window.addEventListener('beforeprint',preparePrint);
+window.addEventListener('afterprint',()=>{const p=$('.g17print');if(p)p.remove()});
+const pdf=document.getElementById('pdf');
+pdf.onclick=async()=>{
+ pdf.disabled=true;
+ pdf.textContent='Готовим 22 пары…';
+ try{
+ preparePrint();
+ const images=[...$('.g17print').querySelectorAll('img')];
+ await Promise.race([Promise.all(images.map(im=>im.decode?im.decode().catch(()=>{}):Promise.resolve())),new Promise(r=>setTimeout(r,7000))]);
+ window.print();
+ }finally{pdf.disabled=false;pdf.textContent='Печать / PDF'}
+};
+const start=window.location.hash.slice(1);
+expanded=start==='all';
+choose('after');
+draw(Math.max(0,sections.findIndex(([key])=>key===start)));
+
+})();
+</script>
+</main>
+<footer>«Было» — снимки исходного приложения и макеты, восстановленные по снимкам. Данные аккаунта скрыты. «Стало» — проект нового интерфейса. В прототипе можно пройти оформление без оплаты и отправки заказа в бар. Расчёт доставки и начисление бонусов пока не подключены.</footer>
+</body></html>
